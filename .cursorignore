@@ -1,0 +1,21 @@
+# Build & Dependencies
+.next/
+node_modules/
+dist/
+
+# Logs & Environment
+.env*
+*.log
+
+# Design Assets (Ignore the heavy binaries, keep the logic)
+UIUX/*.zip
+UIUX/*.pdf
+# Note: Do not ignore .png or .jpg in UIUX if you want the AI to "see" them via Vision.
+
+# Version Control
+.git/
+
+# Configs
+tailwind.config.ts
+next.config.mjs
+postcss.config.js

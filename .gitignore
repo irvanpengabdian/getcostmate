@@ -1,0 +1,35 @@
+# Wireframe & aset desain lokal
+UIUX/
+
+# Dokumen perencanaan lokal (tidak di-repo)
+prd.md
+sprints.md
+TODO.md
+
+# Environment & rahasia
+.env.local
+**/.env.local
+
+# Dependencies & build
+node_modules/
+**/node_modules/
+**/.next/
+**/out/
+**/.vercel/
+*.tsbuildinfo
+
+# Playwright / tes
+**/test-results/
+**/playwright-report/
+**/playwright/.cache/
+
+# Duplikat schema di root (sumber kebenaran: apps/web/src)
+/src/
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

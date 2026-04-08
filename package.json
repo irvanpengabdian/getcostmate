@@ -1,0 +1,8 @@
+{
+  "name": "costmate",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}
+
