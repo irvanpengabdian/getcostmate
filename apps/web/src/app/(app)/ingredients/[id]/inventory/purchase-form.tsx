@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
+import { PurchaseFormInfo } from "@/components/app/purchases/purchase-form-info";
 import { SubmitButton } from "@/components/app/submit-button";
 
 import {
@@ -10,17 +11,19 @@ import {
   type PurchaseLogFormState,
 } from "./actions";
 
-const label =
-  "ml-1 text-xs font-bold uppercase tracking-wider text-[#74777f] dark:text-muted-foreground";
+const label = "ml-0.5 text-xs font-medium text-muted-foreground";
 const input =
-  "h-12 w-full rounded-xl border-0 bg-[#e1e3e4] px-4 text-sm font-medium text-foreground outline-none transition-shadow placeholder:text-muted-foreground focus:bg-white focus:ring-2 focus:ring-primary/20 dark:bg-muted dark:focus:bg-background";
+  "h-12 w-full rounded-xl bg-[#eceef0] px-4 text-sm font-medium text-foreground outline-none transition-[background,box-shadow] placeholder:text-muted-foreground focus:bg-white focus:shadow-[0_8px_24px_rgba(25,28,29,0.06)] dark:bg-muted dark:focus:bg-background";
 
-type Props = {
+export type InventoryPurchaseFormProps = {
   ingredientId: string;
   purchaseUnit: string;
 };
 
-export function InventoryPurchaseForm({ ingredientId, purchaseUnit }: Props) {
+export function InventoryPurchaseForm({
+  ingredientId,
+  purchaseUnit,
+}: InventoryPurchaseFormProps) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [state, formAction] = useActionState(
@@ -36,7 +39,7 @@ export function InventoryPurchaseForm({ ingredientId, purchaseUnit }: Props) {
   }, [state, router]);
 
   return (
-    <form ref={formRef} action={formAction} className="space-y-4">
+    <form ref={formRef} action={formAction} className="space-y-5">
       <input type="hidden" name="ingredientId" value={ingredientId} />
 
       {state?.error ? (
@@ -46,9 +49,9 @@ export function InventoryPurchaseForm({ ingredientId, purchaseUnit }: Props) {
       ) : null}
 
       {state?.ok ? (
-        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+        <p className="rounded-xl bg-[#e8f5ee] px-4 py-3 text-sm font-medium text-[#0a4329] dark:bg-emerald-950/30 dark:text-emerald-200">
           Pembelian tersimpan. Stok naik; harga per satuan dasar memakai
-          rata-rata bergerak. HPP resep terkait disegarkan.
+          rata-rata bergerak terbobot. HPP resep terkait disegarkan.
         </p>
       ) : null}
 
@@ -65,7 +68,7 @@ export function InventoryPurchaseForm({ ingredientId, purchaseUnit }: Props) {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label className={label} htmlFor="quantity">
             Jumlah ({purchaseUnit})
@@ -81,7 +84,7 @@ export function InventoryPurchaseForm({ ingredientId, purchaseUnit }: Props) {
         </div>
         <div className="space-y-2">
           <label className={label} htmlFor="priceAtPurchase">
-            Harga / {purchaseUnit} (Rp)
+            Harga per {purchaseUnit} (Rp)
           </label>
           <input
             id="priceAtPurchase"
@@ -106,15 +109,11 @@ export function InventoryPurchaseForm({ ingredientId, purchaseUnit }: Props) {
         />
       </div>
 
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        Sistem menambah stok = jumlah × konversi ke satuan dasar, dan mengatur
-        harga per satuan dasar = harga per {purchaseUnit} ÷ konversi (harga
-        terakhir dipakai).
-      </p>
+      <PurchaseFormInfo />
 
       <SubmitButton
         pendingText="Menyimpan..."
-        className="h-12 w-full rounded-xl bg-gradient-to-br from-[#002045] to-[#1a365d] font-bold text-white shadow-lg"
+        className="h-12 w-full rounded-xl bg-gradient-to-br from-[#1a365d] to-[#002045] font-[var(--font-heading)] text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(0,32,69,0.22)] transition-[transform,opacity] active:scale-[0.98] hover:opacity-95"
       >
         Simpan pembelian
       </SubmitButton>

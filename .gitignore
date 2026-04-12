@@ -5,7 +5,13 @@ UIUX/
 prd.md
 sprints.md
 TODO.md
-
+executive-summary-landing-page.md
+landing-page-concept.md
+landing-page-implementation-plan.md
+privacy-policy-terms.md
+prompt-ai-stitch-final.md
+ai-prompt-stitch-google.md
+CostMate.code-workspace
 # Environment & rahasia
 .env.local
 **/.env.local

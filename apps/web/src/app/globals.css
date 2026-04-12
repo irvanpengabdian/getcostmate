@@ -128,3 +128,12 @@
     @apply font-sans;
   }
 }
+
+@keyframes dashboard-shimmer {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 100%;
+  }
+}

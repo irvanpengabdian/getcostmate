@@ -52,7 +52,7 @@ export default async function RecipesPage({
   return (
     <>
       <RecipesCatalogHeader />
-      <main className="mx-auto w-full max-w-5xl px-6 pb-32 pt-8">
+      <main className="mx-auto w-full max-w-5xl bg-[#f3f4f5] px-6 pb-32 pt-8 dark:bg-background">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <form className="group relative flex-1" action="/recipes" method="get">
             {activeCat !== "all" ? (
@@ -90,7 +90,7 @@ export default async function RecipesPage({
         </div>
 
         {items.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#c4c6cf]/80 bg-white p-10 text-center dark:bg-card">
+          <div className="rounded-xl bg-white p-10 text-center shadow-[0_8px_24px_rgba(25,28,29,0.06)] dark:bg-card">
             <p className="text-sm text-muted-foreground">
               {q || activeCat !== "all"
                 ? "Tidak ada resep yang cocok."

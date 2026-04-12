@@ -11,6 +11,16 @@ function num(v: string | null): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+/** COGS % of selling price for display (0 if invalid). */
+export function cogsPctOfRecipe(
+  r: Pick<Recipe, "sellingPrice" | "totalHpp">,
+): number {
+  const sell = num(r.sellingPrice);
+  const hpp = num(r.totalHpp);
+  if (sell <= 0) return 0;
+  return Math.round((hpp / sell) * 100);
+}
+
 export function enrichRecipe(r: Recipe): RecipeWithMargin | null {
   const selling = num(r.sellingPrice);
   const hpp = num(r.totalHpp);

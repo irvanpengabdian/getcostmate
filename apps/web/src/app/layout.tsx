@@ -14,8 +14,9 @@ const fontHeadline = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "CostMate",
-  description: "HPP & food cost calculator for F&B operators.",
+  title: "CostMate | Hentikan kebocoran profit F&B",
+  description:
+    "HPP otomatis, resep, stok, dan margin per menu — presisi real-time untuk bisnis kuliner Anda.",
 };
 
 export default function RootLayout({
@@ -26,8 +27,8 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html
-        lang="en"
-        className={`${fontBody.variable} ${fontHeadline.variable} h-full antialiased`}
+        lang="id"
+        className={`${fontBody.variable} ${fontHeadline.variable} h-full scroll-smooth antialiased`}
       >
         <body className="min-h-full flex flex-col bg-background text-foreground">
           {children}

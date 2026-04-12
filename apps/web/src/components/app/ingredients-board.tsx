@@ -46,14 +46,14 @@ export function IngredientsBoard({ items, deleteIngredient }: Props) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="group flex min-h-[280px] flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed border-[#c4c6cf]/80 p-6 transition-all duration-300 hover:border-primary hover:bg-white dark:hover:bg-card"
+          className="group flex min-h-[280px] flex-col items-center justify-center gap-5 rounded-xl bg-white p-8 shadow-[0_8px_24px_rgba(25,28,29,0.06)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(25,28,29,0.09)] dark:bg-card"
           aria-label="Buka form tambah bahan"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#edeeef] text-muted-foreground transition-colors group-hover:bg-[#d6e3ff] group-hover:text-primary">
-            <Plus className="h-7 w-7" strokeWidth={2} />
+          <div className="flex size-16 items-center justify-center rounded-2xl bg-[#f2f4f6] text-[#002045]/35 transition-colors duration-300 group-hover:bg-[#d6e3ff]/60 group-hover:text-[#002045]/70 dark:bg-muted dark:group-hover:bg-muted/80">
+            <Plus className="size-9" strokeWidth={1.25} aria-hidden />
           </div>
-          <p className="font-[family-name:var(--font-heading)] font-bold text-muted-foreground group-hover:text-primary">
-            Tambah Bahan Baru
+          <p className="text-center font-[var(--font-heading)] text-sm font-bold text-muted-foreground transition-colors group-hover:text-[#002045] dark:group-hover:text-foreground">
+            Tambah bahan baru
           </p>
         </button>
       </div>
@@ -74,7 +74,7 @@ export function IngredientsBoard({ items, deleteIngredient }: Props) {
           className="fixed inset-x-0 bottom-0 top-auto z-[61] max-h-[90dvh] w-full max-w-lg translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-t-3xl border border-x border-t border-white/20 bg-white p-0 text-foreground shadow-2xl ring-0 sm:bottom-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl dark:border-border/40 dark:bg-card"
         >
           <div className="flex items-center justify-between border-b border-[#e1e3e4] p-6 dark:border-border">
-            <DialogTitle className="font-[family-name:var(--font-heading)] text-xl font-bold text-primary">
+            <DialogTitle className="font-[var(--font-heading)] text-xl font-bold text-primary">
               Tambah Bahan Baru
             </DialogTitle>
             <Button

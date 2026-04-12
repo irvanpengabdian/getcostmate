@@ -1,21 +1,31 @@
 "use client";
 
-import { Coffee, Droplets, IceCream, Package, Wheat } from "lucide-react";
+import {
+  Beef,
+  Coffee,
+  Droplets,
+  Leaf,
+  Milk,
+  Package,
+  Wheat,
+} from "lucide-react";
 import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
 
+import { IngredientCardActions } from "@/components/app/ingredient-card-actions";
 import type { Ingredient } from "@/db/schema";
+import {
+  inferIngredientCategory,
+  ingredientCardDescription,
+  isLowStock,
+} from "@/lib/ingredients/ingredient-display";
 import { formatIdr } from "@/lib/format/currency";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const iconBg = [
-  "bg-[#d6e3ff] text-[#002045]",
-  "bg-[#ffddba] text-[#321b00]",
-  "bg-[#9ff5c1] text-[#0a6c44]",
-] as const;
-
-const icons = [Coffee, Droplets, Wheat, IceCream, Package];
+/** Spec: 0 8px 24px rgba(25, 28, 29, 0.06) — depth without lines */
+const CARD_SHADOW =
+  "shadow-[0_8px_24px_rgba(25,28,29,0.06)] hover:shadow-[0_12px_28px_rgba(25,28,29,0.08)]";
 
 function parseNum(v: string | null): number {
   if (v == null) return 0;
@@ -23,93 +33,132 @@ function parseNum(v: string | null): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+const CATEGORY_ICON: Record<
+  ReturnType<typeof inferIngredientCategory>,
+  LucideIcon
+> = {
+  Protein: Beef,
+  Dairy: Milk,
+  "Dry goods": Wheat,
+  Produce: Leaf,
+  Beverage: Coffee,
+  "Oil & seasoning": Droplets,
+  Other: Package,
+};
+
+export type IngredientCardProps = {
+  ingredient: Ingredient;
+  index: number;
+  deleteAction: () => Promise<void>;
+};
+
 export function IngredientCard({
   ingredient,
   index,
   deleteAction,
-}: {
-  ingredient: Ingredient;
-  index: number;
-  deleteAction: () => Promise<void>;
-}) {
+}: IngredientCardProps) {
   const stock = parseNum(ingredient.currentStockInBaseUnit);
   const price = parseNum(ingredient.currentPricePerBaseUnit);
-  const lowStock = stock <= 0;
-  const Icon = icons[index % icons.length];
-  const bg = iconBg[index % iconBg.length];
+  const low = isLowStock(stock);
+  const category = inferIngredientCategory(ingredient);
+  const desc = ingredientCardDescription(ingredient.description);
+  const Icon = CATEGORY_ICON[category] ?? Package;
+  const iconTint =
+    index % 3 === 0
+      ? "bg-[#d6e3ff] text-[#002045]"
+      : index % 3 === 1
+        ? "bg-[#eceef0] text-[#43474e]"
+        : "bg-[#e8f5ee] text-[#0a6c44]";
 
   return (
-    <div className="group rounded-xl bg-white p-6 shadow-[0_8px_24px_rgba(25,28,29,0.04)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(25,28,29,0.08)] dark:bg-card">
-      <div className="mb-4 flex items-start justify-between">
-        <div
-          className={`flex h-12 w-12 items-center justify-center rounded-xl ${bg}`}
-        >
-          <Icon className="h-6 w-6" aria-hidden />
-        </div>
-        <span
-          className={
-            lowStock
-              ? "rounded-full bg-red-100 px-3 py-1 text-[11px] font-bold uppercase tracking-tight text-red-900 dark:bg-red-950/40 dark:text-red-200"
-              : "rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase tracking-tight text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"
-          }
-        >
-          {lowStock ? "Stok Rendah" : "Tersedia"}
-        </span>
-      </div>
-
-      <h3 className="mb-1 font-[family-name:var(--font-heading)] text-lg font-bold text-foreground">
-        {ingredient.name}
-      </h3>
-      {ingredient.description ? (
-        <p className="mb-6 text-sm text-muted-foreground">{ingredient.description}</p>
-      ) : (
-        <div className="mb-6" />
+    <article
+      className={cn(
+        "group flex flex-col rounded-xl bg-white p-6 transition-shadow duration-300 dark:bg-card",
+        CARD_SHADOW,
       )}
-
-      <div className="flex flex-col gap-3 border-t border-[#edeeef] pt-4 dark:border-border/60">
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Stok Saat Ini</span>
+    >
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div
+          className={cn(
+            "flex size-12 shrink-0 items-center justify-center rounded-xl",
+            iconTint,
+          )}
+        >
+          <Icon className="size-6" strokeWidth={1.75} aria-hidden />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-wrap justify-end gap-2">
+          <span className="rounded-lg bg-[#eceef0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#43474e] dark:bg-muted dark:text-muted-foreground">
+            {category}
+          </span>
           <span
-            className={`font-[family-name:var(--font-heading)] font-bold ${
-              lowStock ? "text-destructive" : "text-primary"
-            }`}
+            className={cn(
+              "rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide",
+              low
+                ? "bg-[#ffdad6] text-[#93000a] dark:bg-[#ffdad6]/25 dark:text-[#ffb4ab]"
+                : "bg-[#9ff5c1] text-[#17724a] dark:bg-emerald-950/50 dark:text-emerald-200",
+            )}
           >
-            {stock.toLocaleString("id-ID", { maximumFractionDigits: 2 })}{" "}
-            {ingredient.baseUnit}
+            {low ? "Stok kritis" : "Stok sehat"}
           </span>
         </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Harga per {ingredient.baseUnit}</span>
-          <span className="font-[family-name:var(--font-heading)] font-bold text-primary">
+      </div>
+
+      <h3 className="mb-1 font-[var(--font-heading)] text-lg font-bold tracking-tight text-foreground">
+        {ingredient.name}
+      </h3>
+      {desc ? (
+        <p className="mb-5 text-sm leading-snug text-muted-foreground">{desc}</p>
+      ) : (
+        <div className="mb-5" />
+      )}
+
+      <div className="mb-5 space-y-4 rounded-xl bg-[#f2f4f6]/90 p-4 dark:bg-muted/25">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <span className="text-xs font-medium text-muted-foreground">
+            Stok saat ini
+          </span>
+          <span
+            className={cn(
+              "font-[var(--font-heading)] text-2xl font-extrabold tabular-nums tracking-tight sm:text-right",
+              low ? "text-[#93000a]" : "text-[#002045] dark:text-foreground",
+            )}
+          >
+            {stock.toLocaleString("id-ID", { maximumFractionDigits: 2 })}{" "}
+            <span className="text-lg font-extrabold">{ingredient.baseUnit}</span>
+          </span>
+        </div>
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <span className="text-xs font-medium text-muted-foreground">
+            Harga per {ingredient.baseUnit}
+          </span>
+          <span className="font-[var(--font-heading)] text-2xl font-extrabold tabular-nums tracking-tight text-[#002045] dark:text-foreground sm:text-right">
             {formatIdr(price)}
           </span>
         </div>
       </div>
 
-      {!lowStock ? (
-        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+      {!low ? (
+        <div className="mb-5 h-1.5 w-full overflow-hidden rounded-full bg-[#eceef0] dark:bg-muted">
           <div
-            className="h-full rounded-full bg-secondary transition-all"
-            style={{ width: `${Math.min(100, Math.max(8, stock * 5))}%` }}
+            className="h-full rounded-full bg-[#0a6c44]/85 transition-all dark:bg-emerald-500/80"
+            style={{ width: `${Math.min(100, Math.max(10, stock * 4))}%` }}
+            aria-hidden
           />
         </div>
       ) : null}
 
-      <div className="mt-4 flex flex-wrap justify-end gap-2">
+      <div className="mt-auto flex items-stretch gap-3 pt-1">
         <Link
           href={`/ingredients/${ingredient.id}/inventory`}
-          className={cn(
-            "inline-flex h-7 items-center justify-center rounded-[min(var(--radius-md),12px)] border border-border bg-background px-2.5 text-[0.8rem] font-medium text-foreground transition-colors hover:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-          )}
+          className="inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-gradient-to-br from-[#1a365d] to-[#002045] px-4 font-[var(--font-heading)] text-sm font-bold text-white shadow-[0_12px_24px_rgba(0,32,69,0.18)] transition-[transform,opacity] active:scale-[0.98] hover:opacity-95"
         >
           Pembelian
         </Link>
-        <form action={deleteAction}>
-          <Button type="submit" variant="outline" size="sm" className="text-destructive">
-            Hapus
-          </Button>
-        </form>
+        <IngredientCardActions
+          ingredientName={ingredient.name}
+          deleteAction={deleteAction}
+        />
       </div>
-    </div>
+    </article>
   );
 }

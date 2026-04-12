@@ -28,23 +28,23 @@ export default async function IngredientsPage({
   return (
     <>
       <TopAppBar title="Manajemen Bahan" />
-      <main className="mx-auto w-full max-w-7xl px-6 pb-32 pt-8">
+      <main className="mx-auto w-full max-w-7xl bg-[#f3f4f5] px-6 pb-32 pt-8 dark:bg-background">
         <section className="mb-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
                 Overview
               </p>
-              <h2 className="font-[family-name:var(--font-heading)] text-4xl font-extrabold leading-tight tracking-tight text-primary">
+              <h2 className="font-[var(--font-heading)] text-4xl font-extrabold leading-tight tracking-tight text-primary">
                 Daftar Bahan Baku
               </h2>
             </div>
             <div className="flex gap-4">
-              <div className="rounded-xl bg-white px-6 py-4 shadow-[0_8px_24px_rgba(25,28,29,0.04)] dark:bg-card">
+              <div className="rounded-xl bg-white px-6 py-4 shadow-[0_8px_24px_rgba(25,28,29,0.06)] dark:bg-card">
                 <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Total Nilai Stok
+                  Total nilai stok
                 </p>
-                <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-primary">
+                <p className="font-[var(--font-heading)] text-2xl font-extrabold tabular-nums tracking-tight text-primary">
                   {formatIdr(total)}
                 </p>
               </div>
@@ -61,14 +61,14 @@ export default async function IngredientsPage({
             <input
               name="q"
               defaultValue={q ?? ""}
-              className="w-full rounded-xl border-0 border-b-2 border-transparent bg-[#e1e3e4] py-3 pl-12 pr-4 text-sm transition-colors duration-200 placeholder:text-muted-foreground focus:border-primary focus:bg-white focus:ring-0 dark:bg-muted dark:focus:bg-background"
+              className="w-full rounded-xl bg-[#eceef0] py-3 pl-12 pr-4 text-sm shadow-[0_4px_16px_rgba(25,28,29,0.04)] transition-[background,box-shadow] duration-200 placeholder:text-muted-foreground focus:bg-white focus:shadow-[0_8px_24px_rgba(25,28,29,0.06)] focus:outline-none dark:bg-muted dark:focus:bg-background"
               placeholder="Cari bahan baku..."
               type="search"
             />
           </form>
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl bg-[#f3f4f5] px-6 py-3 font-semibold text-primary transition-colors hover:bg-[#e7e8e9] dark:bg-muted dark:hover:bg-muted/80"
+            className="flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-primary shadow-[0_8px_24px_rgba(25,28,29,0.06)] transition-[transform,box-shadow] hover:shadow-[0_10px_26px_rgba(25,28,29,0.08)] dark:bg-card"
           >
             <Filter className="h-5 w-5" aria-hidden />
             Filter

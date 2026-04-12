@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { inventoryLogs } from "@/db/schema";
 import { requireAppUser } from "@/lib/auth/app-user";
 
-export async function listRecentInventoryLogsForUser(limit = 40) {
+export async function listRecentInventoryLogsForUser(limit = 100) {
   const appUser = await requireAppUser();
   return db.query.inventoryLogs.findMany({
     where: eq(inventoryLogs.userId, appUser.id),
